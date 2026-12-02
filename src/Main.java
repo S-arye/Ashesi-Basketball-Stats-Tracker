@@ -11,6 +11,8 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+       
+        StatsTracker tracker = new StatsTracker();
 
         // Create one shared list of teams
         ObservableList<Team> teams =
@@ -18,7 +20,7 @@ public class Main extends Application {
 
         // Create both screens using the same team list
         TeamController teamScreen =
-                new TeamController(teams);
+                new TeamController(teams, tracker);
 
         PlayerController playerScreen =
                 new PlayerController(teams);

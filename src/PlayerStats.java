@@ -16,9 +16,6 @@ public class PlayerStats extends Player{
     private int blocks;
     
     
-    public PlayerStats(){
-
-    }
 
     public PlayerStats(Player player, int twoPointMade, int twoPointAttempted, int threePointMade,
             int threePointAttempted, int freeThrowMade, int freeThrowAttempted, int rebounds, int assists, int steals,
@@ -123,6 +120,60 @@ public class PlayerStats extends Player{
     }
 
     return ((double) totalMade / totalAttempted) * 100;
+}
+public void recordTwoPointer(boolean made) {
+    twoPointAttempted++;
+
+    if (made) {
+        twoPointMade++;
+    }
+}
+public void recordThreePointer(boolean made) {
+    threePointAttempted++;
+
+    if (made) {
+        threePointMade++;
+    }
+}
+public void recordFreeThrow(boolean made) {
+    freeThrowAttempted++;
+
+    if (made) {
+        freeThrowMade++;
+    }
+}
+public void addRebound() {
+    rebounds++;
+}
+
+public void addAssist() {
+    assists++;
+}
+
+public void addSteal() {
+    steals++;
+}
+
+public void addBlock() {
+    blocks++;
+}
+@Override
+public String getName() {
+    return player.getName();
+}
+
+@Override
+public int getJerseyNumber() {
+    return player.getJerseyNumber();
+}
+
+@Override
+public String getPosition() {
+    return player.getPosition();
+}
+@Override
+public String toString() {
+    return player.toString();
 }
    
 }

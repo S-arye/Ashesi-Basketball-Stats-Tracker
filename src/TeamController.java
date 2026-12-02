@@ -1,5 +1,3 @@
-
-
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
@@ -13,10 +11,12 @@ public class TeamController extends BorderPane {
 
     // Shared list of teams
     private ObservableList<Team> teams;
+    private StatsTracker tracker;
 
-    public TeamController(ObservableList<Team> teams) {
+    public TeamController(ObservableList<Team> teams, StatsTracker tracker) {
 
         this.teams = teams;
+        this.tracker = tracker;
 
 
 
@@ -81,10 +81,11 @@ public class TeamController extends BorderPane {
                 );
             }
 
-            // Create an actual Team object
+            // Creating an actual Team object
             Team team = new Team(teamName);
+            tracker.addTeam(team);
 
-            // Add it to the displayed teams
+            
             teams.add(team);
 
             teamNameField.clear();
@@ -96,5 +97,6 @@ public class TeamController extends BorderPane {
             alert.showAndWait();
         }
     }
+
 }
 
