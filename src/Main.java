@@ -1,4 +1,3 @@
-
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -11,35 +10,82 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-       
+
         StatsTracker tracker = new StatsTracker();
 
-        // Create one shared list of teams
         ObservableList<Team> teams =
                 FXCollections.observableArrayList();
 
-        // Create both screens using the same team list
+        // Create all five screens
         TeamController teamScreen =
                 new TeamController(teams, tracker);
 
         PlayerController playerScreen =
-                new PlayerController(teams);
+                new PlayerController(teams, tracker);
 
-        // Create the Teams tab
+        GameController gameScreen =
+                new GameController(teams, tracker);
+
+        LiveStatsController liveScreen =
+                new LiveStatsController(tracker);
+
+        ResultsController resultsScreen =
+                new ResultsController(tracker);
+
+        // Teams tab
         Tab teamTab = new Tab("Teams", teamScreen);
         teamTab.setClosable(false);
 
-        // Create the Players tab
+        // Players tab
         Tab playerTab = new Tab("Players", playerScreen);
         playerTab.setClosable(false);
 
-        // Add both tabs to the application
+        // Games tab
+        Tab gameTab = new Tab("Games", gameScreen);
+        gameTab.setClosable(false);
+
+        gameTab.setOnSelectionChanged(e -> {
+            if (gameTab.isSelected()) {
+                gameScreen.refreshGames();
+            }
+        });
+
+        // Live Statistics tab
+        Tab liveTab = new Tab("Live Statistics", liveScreen);
+        liveTab.setClosable(false);
+
+        liveTab.setOnSelectionChanged(e -> {
+            if (liveTab.isSelected()) {
+                liveScreen.refreshGames();
+            }
+        });
+
+        // Results tab
+        Tab resultsTab = new Tab("Results", resultsScreen);
+        resultsTab.setClosable(false);
+
+        resultsTab.setOnSelectionChanged(e -> {
+            if (resultsTab.isSelected()) {
+                resultsScreen.refreshGames();
+            }
+        });
+
+        // Add all tabs
         TabPane tabPane = new TabPane();
-        tabPane.getTabs().addAll(teamTab, playerTab);
 
-        // Create the window
+        tabPane.getTabs().addAll(
+            teamTab,
+            playerTab,
+            gameTab,
+            liveTab,
+            resultsTab
+        );
+
+        // Create application window
         Scene scene = new Scene(tabPane, 1000, 700);
-
+        scene.getStylesheets().add(
+            getClass().getResource("style.css").toExternalForm()
+        );
         stage.setTitle("Ashesi Basketball Statistics Tracker");
         stage.setScene(scene);
         stage.show();
