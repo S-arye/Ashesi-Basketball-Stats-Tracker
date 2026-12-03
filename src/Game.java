@@ -57,7 +57,30 @@ public class Game {
         this.status     = Status.SCHEDULED;
         this.playByPlay = new ArrayList<>();
     }
+    public Game(String gameId, Team homeTeam, Team awayTeam,
+            LocalDate date, int homeScore, int awayScore,
+            Status status, List<String> playByPlay) {
 
+    // Call the original constructor
+    this(gameId, homeTeam, awayTeam, date);
+
+    if (homeScore < 0 || awayScore < 0) {
+        throw new IllegalArgumentException(
+            "Scores cannot be negative."
+        );
+    }
+
+    if (status == null || playByPlay == null) {
+        throw new IllegalArgumentException(
+            "Game status and history are required."
+        );
+    }
+
+    this.homeScore = homeScore;
+    this.awayScore = awayScore;
+    this.status = status;
+    this.playByPlay = new ArrayList<>(playByPlay);
+    }   
 
     // --- Getters ---
 
@@ -180,7 +203,7 @@ public class Game {
 
     // Returns the list of all scoring events that happened during the game
     public List<String> getPlayByPlay() {
-        return playByPlay;
+        return new ArrayList<>(playByPlay);
     }
 
 

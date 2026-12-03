@@ -1,0 +1,371 @@
+/* =========================================
+   ASHESI BASKETBALL STATISTICS TRACKER
+   ========================================= */
+
+
+/* MAIN APPLICATION */
+
+.root {
+    -fx-background-color: #0f172a;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-base: #1e293b;
+    -fx-background: #0f172a;
+    -fx-control-inner-background: #1e293b;
+    -fx-accent: #f97316;
+    -fx-focus-color: #f97316;
+    -fx-faint-focus-color: transparent;
+}
+
+
+/* MAIN CONTENT BACKGROUNDS */
+
+.border-pane {
+    -fx-background-color: #0f172a;
+}
+
+.tab-pane {
+    -fx-background-color: #0f172a;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: #0f172a;
+}
+
+.tab-pane > .tab-content-area > * {
+    -fx-background-color: #0f172a;
+}
+
+
+/* LABELS AND HEADINGS */
+
+.label {
+    -fx-text-fill: #e2e8f0;
+}
+
+
+/* NAVIGATION BAR */
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #111827;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 10 20 10 20;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #334155;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #f97316;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+.tab-pane .tab .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+
+/* BUTTONS */
+
+.button {
+    -fx-background-color: #f97316;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #ea580c;
+}
+
+.button:pressed {
+    -fx-background-color: #c2410c;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+
+/* INPUT FIELDS */
+
+.text-field,
+.combo-box,
+.date-picker {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.text-field {
+    -fx-padding: 10;
+}
+
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: #f97316;
+}
+
+
+/* DROPDOWN MENUS */
+
+.combo-box .list-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 8;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #334155;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #c2410c;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #94a3b8;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+
+/* TABLES */
+
+.table-view {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-padding: 1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #111827;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #111827;
+    -fx-border-color: transparent;
+    -fx-size: 42px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #fb923c;
+    -fx-font-weight: bold;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #94a3b8;
+}
+
+.table-row-cell {
+    -fx-background-color: #1e293b;
+    -fx-border-color: transparent transparent #334155 transparent;
+    -fx-cell-size: 38px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #172033;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #334155;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #9a3412;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: #1e293b;
+    -fx-border-color: transparent;
+}
+
+.table-cell {
+    -fx-text-fill: #e2e8f0;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+
+/* PLAY-BY-PLAY HISTORY */
+
+.list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+}
+
+.list-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 9;
+}
+
+.list-cell:odd {
+    -fx-background-color: #172033;
+}
+
+.list-cell:selected {
+    -fx-background-color: #9a3412;
+    -fx-text-fill: white;
+}
+
+
+/* SEPARATORS */
+
+.separator .line {
+    -fx-border-color: #334155;
+}
+
+
+/* SCROLLBARS */
+
+.scroll-bar {
+    -fx-background-color: #0f172a;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #0f172a;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #475569;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #64748b;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: #94a3b8;
+}
+
+
+/* SCROLL PANES */
+
+.scroll-pane {
+    -fx-background-color: #0f172a;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #0f172a;
+}
+
+
+/* DATE PICKER */
+
+.date-picker .text-field {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: white;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #334155;
+}
+
+.date-picker .arrow {
+    -fx-background-color: white;
+}
+
+.date-picker-popup {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #111827;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #334155;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #f97316;
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .today {
+    -fx-border-color: #f97316;
+}
+
+
+/* WARNING AND INFORMATION DIALOGS */
+
+.dialog-pane {
+    -fx-background-color: #1e293b;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #111827;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: white;
+}
+
+
+/* TOOLTIPS */
+
+.tooltip {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}

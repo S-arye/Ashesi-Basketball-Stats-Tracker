@@ -1,6 +1,5 @@
 import java.util.ArrayList;
 import java.util.List;
-import java.util.HashMap;
 import java.util.Map;
 public class StatsTracker {
     private List<Player> players;
@@ -9,12 +8,20 @@ public class StatsTracker {
 
     private Map<String, List<PlayerStats>> gameStats;
 
-    public StatsTracker(){
-        players = new ArrayList<>();
-        teams = new ArrayList<>();
-        games = new ArrayList<>();
-        gameStats = new HashMap<>();
-    }
+    public StatsTracker() {
+
+    DatabaseManager.initializeDatabase();
+
+    teams = DatabaseManager.loadTeams();
+
+    players = DatabaseManager.loadPlayers(teams);
+
+    games = DatabaseManager.loadGames(teams);
+
+    gameStats = DatabaseManager.loadGameStats(
+        teams, games
+    );
+}
 
 public void addPlayer(Player player){
     if(player == null){
@@ -26,6 +33,45 @@ public void addPlayer(Player player){
 
     players.add(player);
 }
+
+public void registerPlayer(Player player, Team team) {
+
+    if (player == null || team == null) {
+        throw new IllegalArgumentException(
+            "Player and team are required."
+        );
+    }
+
+    if (!teams.contains(team)) {
+        throw new IllegalArgumentException(
+            "Team is not registered."
+        );
+    }
+
+    if (players.contains(player)) {
+        throw new IllegalArgumentException(
+            "Player already exists."
+        );
+    }
+
+    for (Player existing : team.getPlayers()) {
+
+        if (existing.getJerseyNumber() ==
+                player.getJerseyNumber()) {
+
+            throw new IllegalArgumentException(
+                "Jersey number already exists on this team."
+            );
+        }
+    }
+
+    DatabaseManager.savePlayer(player, team);
+
+    team.addPlayer(player);
+
+    players.add(player);
+}
+
 public List<Player> getPlayers() {
     return new ArrayList<>(players);
 }
@@ -39,17 +85,26 @@ public Player findPlayerByName(String name){
         }
         return null;
     }
+
 public void addTeam(Team team) {
+
     if (team == null) {
-        throw new IllegalArgumentException("Team cannot be null.");
+        throw new IllegalArgumentException(
+            "Team cannot be null."
+        );
     }
 
-   if (findTeamByName(team.getTeamName()) != null) {
-        throw new IllegalArgumentException("Team already exists.");
+    if (findTeamByName(team.getTeamName()) != null) {
+        throw new IllegalArgumentException(
+            "Team already exists."
+        );
     }
+
+    DatabaseManager.saveTeam(team);
 
     teams.add(team);
 }
+
 public List<Team> getTeams() {
     return new ArrayList<>(teams);
 }
@@ -62,24 +117,38 @@ public Game findGameById(String gameId) {
     }
     return null;
 }
+
 public void addGame(Game game) {
+
     if (game == null) {
-        throw new IllegalArgumentException("Game cannot be null.");
+        throw new IllegalArgumentException(
+            "Game cannot be null."
+        );
     }
 
     if (findGameById(game.getGameId()) != null) {
-        throw new IllegalArgumentException("Game ID already exists.");
+        throw new IllegalArgumentException(
+            "Game ID already exists."
+        );
     }
+
     if (!teams.contains(game.getHomeTeam()) ||
         !teams.contains(game.getAwayTeam())) {
+
         throw new IllegalArgumentException(
             "Both teams must be registered."
         );
     }
 
+    DatabaseManager.saveGame(game);
+
     games.add(game);
-    gameStats.put(game.getGameId(), new ArrayList<>());
+
+    gameStats.put(
+        game.getGameId(), new ArrayList<>()
+    );
 }
+
 public Team findTeamByName(String teamName){
     for (Team team: teams){
         if( team.getTeamName().equalsIgnoreCase(teamName)){
@@ -89,25 +158,39 @@ public Team findTeamByName(String teamName){
     return null;
 }
 
-public void startGame(String gameId){
-    Game game = findGameById(gameId);
-   
-    if (game == null){
-        throw new IllegalArgumentException("Game not found");
-    }
-    game.startGame();
 
-}
+public void startGame(String gameId) {
 
-public void finishGame(String gameId) {
     Game game = findGameById(gameId);
 
     if (game == null) {
-        throw new IllegalArgumentException("Game not found.");
+        throw new IllegalArgumentException(
+            "Game not found."
+        );
+    }
+
+    game.startGame();
+
+    persistGame(game);
+}
+
+
+
+public void finishGame(String gameId) {
+
+    Game game = findGameById(gameId);
+
+    if (game == null) {
+        throw new IllegalArgumentException(
+            "Game not found."
+        );
     }
 
     game.finishGame();
+
+    persistGame(game);
 }
+
 
 public List<Game> getGames() {
     return new ArrayList<>(games);
@@ -181,6 +264,16 @@ private Game requireActiveGame(String gameId) {
 
     return game;
 }
+
+private void persistGame(Game game) {
+
+    DatabaseManager.updateGame(
+        game,
+        getGameStats(game.getGameId())
+    );
+}
+
+
 public void recordShot(String gameId, Player player,
                        int points, boolean made) {
 
@@ -192,8 +285,11 @@ public void recordShot(String gameId, Player player,
         );
     }
 
-    boolean isHome = game.getHomeTeam().hasPlayer(player);
-    boolean isAway = game.getAwayTeam().hasPlayer(player);
+    boolean isHome =
+        game.getHomeTeam().hasPlayer(player);
+
+    boolean isAway =
+        game.getAwayTeam().hasPlayer(player);
 
     if (isHome == isAway) {
         throw new IllegalArgumentException(
@@ -201,9 +297,11 @@ public void recordShot(String gameId, Player player,
         );
     }
 
-    PlayerStats stats = initializePlayerStats(gameId, player);
+    PlayerStats stats =
+        initializePlayerStats(gameId, player);
 
     switch (points) {
+
         case 1:
             stats.recordFreeThrow(made);
             break;
@@ -218,22 +316,46 @@ public void recordShot(String gameId, Player player,
     }
 
     if (made) {
+
         if (isHome) {
             game.addHomePoints(points);
         } else {
             game.addAwayPoints(points);
         }
     }
-}
-public void recordStat(String gameId, Player player, String statType) {
 
-    requireActiveGame(gameId);
+    // Save statistics, score and history
+    persistGame(game);
+}
+
+
+    
+
+public void recordStat(String gameId, Player player,
+                       String statType) {
+
+    Game game = requireActiveGame(gameId);
 
     if (statType == null) {
-        throw new IllegalArgumentException("Statistic type is required.");
+        throw new IllegalArgumentException(
+            "Statistic type is required."
+        );
+    }
+
+    boolean isHome =
+        game.getHomeTeam().hasPlayer(player);
+
+    boolean isAway =
+        game.getAwayTeam().hasPlayer(player);
+
+    if (isHome == isAway) {
+        throw new IllegalArgumentException(
+            "Player must belong to exactly one participating team."
+        );
     }
 
     switch (statType.toLowerCase()) {
+
         case "rebound":
             initializePlayerStats(gameId, player).addRebound();
             break;
@@ -251,9 +373,14 @@ public void recordStat(String gameId, Player player, String statType) {
             break;
 
         default:
-            throw new IllegalArgumentException("Invalid statistic type.");
+            throw new IllegalArgumentException(
+                "Invalid statistic type."
+            );
     }
+
+    persistGame(game);
 }
+
 public PlayerStats getTopScorer(String gameId) {
 
     List<PlayerStats> stats = getGameStats(gameId);

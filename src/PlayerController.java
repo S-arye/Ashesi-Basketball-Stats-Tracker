@@ -28,6 +28,9 @@ public class PlayerController extends BorderPane {
         this.teams = teams;
         this.tracker = tracker;
 
+        // Load previously saved players
+        players.setAll(tracker.getPlayers());
+
         // Team selection dropdown
         teamBox = new ComboBox<>();
         teamBox.setItems(teams);
@@ -49,6 +52,7 @@ public class PlayerController extends BorderPane {
 
         // Position dropdown
         positionBox = new ComboBox<>();
+
         positionBox.getItems().addAll(
             "Point Guard",
             "Shooting Guard",
@@ -104,7 +108,7 @@ public class PlayerController extends BorderPane {
             new PropertyValueFactory<>("position")
         );
 
-        // Display the team each player belongs to
+        // Display each player's team
         TableColumn<Player, String> teamColumn =
                 new TableColumn<>("Team");
 
@@ -142,7 +146,7 @@ public class PlayerController extends BorderPane {
         setCenter(content);
     }
 
-    // Registers a new player
+    // Registers and permanently saves a new player
     private void addPlayer() {
 
         try {
@@ -175,26 +179,30 @@ public class PlayerController extends BorderPane {
                 position
             );
 
-            // Add player to the team's roster
-            selectedTeam.addPlayer(player);
+            // Register and save the player
+            tracker.registerPlayer(player, selectedTeam);
 
-            // Register player in the backend
-            tracker.addPlayer(player);
-
-            // Display player in the table
+            // Display the player in the table
             players.add(player);
 
             // Clear the form
             nameField.clear();
             jerseyField.clear();
-            positionBox.getSelectionModel().clearSelection();
-            teamBox.getSelectionModel().clearSelection();
+
+            positionBox.getSelectionModel()
+                       .clearSelection();
+
+            teamBox.getSelectionModel()
+                   .clearSelection();
 
         } catch (NumberFormatException ex) {
 
-            showMessage("Please enter a valid jersey number.");
+            showMessage(
+                "Please enter a valid jersey number."
+            );
 
-        } catch (IllegalArgumentException ex) {
+        } catch (IllegalArgumentException |
+                 IllegalStateException ex) {
 
             showMessage(ex.getMessage());
         }
@@ -216,12 +224,14 @@ public class PlayerController extends BorderPane {
     // Displays warning messages
     private void showMessage(String message) {
 
-        Alert alert = new Alert(Alert.AlertType.WARNING);
+        Alert alert = new Alert(
+            Alert.AlertType.WARNING
+        );
+
         alert.setTitle("Registration Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
     }
 }
-
 
