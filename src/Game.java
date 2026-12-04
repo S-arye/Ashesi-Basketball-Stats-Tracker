@@ -82,7 +82,7 @@ public class Game {
     this.playByPlay = new ArrayList<>(playByPlay);
     }   
 
-    // --- Getters ---
+    
 
     public String getGameId() {
         return gameId;
@@ -113,7 +113,7 @@ public class Game {
     }
 
 
-    // --- Game lifecycle ---
+    //Game lifecycle 
 
     // Call this to start the game
     public void startGame() {
@@ -137,7 +137,7 @@ public class Game {
     }
 
 
-    // --- Scoring ---
+    // Scoring 
 
     // Add points for the home team (1 = free throw, 2 = field goal, 3 = three-pointer)
     public void addHomePoints(int points) {
