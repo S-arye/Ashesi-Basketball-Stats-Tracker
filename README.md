@@ -885,6 +885,122 @@ Potential improvements include:
 - More comprehensive automated testing.
 - Mobile application development.
 
+
+
+## Sample Data and Demonstration
+
+When the application is launched for the first time, SQLite
+automatically creates an empty database. The following sample
+data can be used to demonstrate and test the system.
+
+### 1. Register Teams
+
+| Team Name |
+|-----------|
+| Ashesi Eagles |
+| Ashesi Titans |
+
+### 2. Register Players
+
+| Player Name | Jersey Number | Position | Team |
+|-------------|---------------|----------|------|
+| Anthony | 5 | Shooting Guard | Ashesi Eagles |
+| Jason | 8 | Small Forward | Ashesi Eagles |
+| Daniel | 15 | Center | Ashesi Eagles |
+| Kyrie | 11 | Point Guard | Ashesi Titans |
+| Kevin | 7 | Power Forward | Ashesi Titans |
+| James | 23 | Small Forward | Ashesi Titans |
+
+### 3. Schedule a Game
+
+| Field | Sample Value |
+|-------|--------------|
+| Game ID | G001 |
+| Home Team | Ashesi Eagles |
+| Away Team | Ashesi Titans |
+| Game Date | 2026-12-04 |
+
+After creating the game, select it from the registered games
+table and click **Start Game**.
+
+### 4. Record Live Statistics
+
+Navigate to the **Live Statistics** tab, select the active
+game and record the following events:
+
+| Player | Event | Number of Times |
+|--------|-------|-----------------|
+| Anthony | Made 2PT | 3 |
+| Anthony | Made 3PT | 2 |
+| Anthony | Missed 3PT | 1 |
+| Anthony | Rebound | 4 |
+| Anthony | Assist | 2 |
+| Jason | Made 2PT | 2 |
+| Daniel | Made Free Throw | 2 |
+| Daniel | Block | 3 |
+| Kyrie | Made 3PT | 3 |
+| Kyrie | Made 2PT | 2 |
+| Kyrie | Assist | 5 |
+| Kevin | Made 2PT | 1 |
+| Kevin | Rebound | 6 |
+| James | Made Free Throw | 2 |
+| James | Steal | 2 |
+
+### 5. Expected Game Results
+
+After recording the sample statistics, return to the
+**Games** tab and click **Finish Game**.
+
+The expected results are:
+
+| Category | Expected Result |
+|----------|-----------------|
+| Home Team | Ashesi Eagles |
+| Away Team | Ashesi Titans |
+| Home Score | 18 |
+| Away Score | 17 |
+| Winner | Ashesi Eagles |
+| Winning Margin | 1 point |
+| Top Scorer | Kyrie |
+| Top Scorer Points | 13 |
+| Game Status | FINAL |
+
+### 6. Expected Player Statistics
+
+| Player | PTS | REB | AST | STL | BLK |
+|--------|-----|-----|-----|-----|-----|
+| Anthony | 12 | 4 | 2 | 0 | 0 |
+| Jason | 4 | 0 | 0 | 0 | 0 |
+| Daniel | 2 | 0 | 0 | 0 | 3 |
+| Kyrie | 13 | 0 | 5 | 0 | 0 |
+| Kevin | 2 | 6 | 0 | 0 | 0 |
+| James | 2 | 0 | 0 | 2 | 0 |
+
+### 7. Expected Team Standings
+
+Navigate to the **Overall Statistics** tab to view the
+cumulative player leaderboard and team standings.
+
+| Team | GP | W | L | T | PF | PA | DIFF | Win% |
+|------|----|---|---|---|----|----|------|------|
+| Ashesi Eagles | 1 | 1 | 0 | 0 | 18 | 17 | +1 | 100% |
+| Ashesi Titans | 1 | 0 | 1 | 0 | 17 | 18 | -1 | 0% |
+
+### 8. Verify Database Persistence
+
+To verify that the SQLite database is functioning correctly:
+
+1. Close the application.
+2. Launch the application again.
+3. Confirm that the registered teams and players are retained.
+4. Navigate to the Results tab and select the completed game.
+5. Confirm that the scores and player statistics are retained.
+6. Check that the Overall Statistics tab displays the saved
+   cumulative statistics.
+
+This demonstrates that the application maintains persistent
+data between sessions.
+
 ## 16. Conclusion
 
 The Ashesi Basketball Statistics Tracker demonstrates the practical application of object-oriented programming to a real-world sports management problem.
