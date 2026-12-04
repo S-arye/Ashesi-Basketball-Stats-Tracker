@@ -26,3 +26,20 @@ replay_pid*
 # Visual Studio Code files
 .vscode/
 
+# Compiled Java files
+bin/
+*.class
+
+# Local SQLite database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary cleanup utility
+DatabaseCleanup.java
+
