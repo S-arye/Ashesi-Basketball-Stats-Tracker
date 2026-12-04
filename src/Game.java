@@ -4,7 +4,7 @@ import java.util.List;
 
 // This class represents a single basketball game between two teams.
 // It tracks the teams, the score, and the game status.
-// Written by: Antipas Malual Mabeny
+
 
 public class Game {
 
